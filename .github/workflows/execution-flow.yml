@@ -78,6 +78,6 @@ jobs:
   report:
     if: failure()
     runs-on: ubuntu-latest
-    stebs:
+    steps:
      - name: outbut information
        run: echo "outbut done"
