@@ -9,7 +9,7 @@ const HELP_ITEMS = [
   },
   {
     id: 'h2',
-    title: 'What is wGitHub?',
+    title: 'What is wyGitHub?',
     text: 'GitHub is a company and online offering, providing you with tons of Git-related services (e.g., cloud repositories).',
   },
   {
