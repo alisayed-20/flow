@@ -1,6 +1,6 @@
 name: Matrix Demo
 on: push
-jops:
+jobs:
   build:
     strategy:
       matrix:
