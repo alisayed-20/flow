@@ -1,6 +1,6 @@
 name: reusable workflow
 on: workflow_call
-jops:
+jobs:
   deploy:
    runs-on: ubuntu-latest
    steps:
