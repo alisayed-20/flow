@@ -1,0 +1,20 @@
+name: Matrix Demo
+on: push
+jops:
+  build:
+    strategy:
+      matrix:
+        node-version: [12,14,16]
+        operating=system: [ubuntu-latest,windows-latest]
+    runs-on: ${{matrix.operating-system}}
+    steps:
+     - name: get code
+       use: actions/checkout@v3
+     - name: install node js 
+       use: actios/setup-node@v3
+       with:
+         node-version: ${{matrix.node-version}}
+     - name: install dependeices
+       run: npm ci 
+     - name: build project 
+       run: npm run build
