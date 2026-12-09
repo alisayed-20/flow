@@ -1,0 +1,8 @@
+name: reusable workflow
+on: workflow_call
+jops:
+  deploy:
+   runs-on: ubuntu-latest
+   steps:
+     - name: output information
+       run: echo "deploy done"
