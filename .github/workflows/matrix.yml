@@ -9,7 +9,7 @@ jobs:
         operating-system: [ubuntu-latest,windows-latest]
         include:
           - node-version: 18
-            oprating-system: ubuntu-latest
+            operating-system: ubuntu-latest
     runs-on: ${{matrix.operating-system}}
     steps:
      - name: get code
