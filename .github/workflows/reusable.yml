@@ -12,7 +12,7 @@ jobs:
    runs-on: ubuntu-latest
    steps:
      - name: get artifact file
-       uses: actions/download-arifact@v4
+       uses: actions/download-artifact@v4
        with:
          name: ${{inputs.artifact_name}}
      - name: list files 
