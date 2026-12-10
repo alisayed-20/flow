@@ -1,33 +1,37 @@
 name: reusable workflow
+
 on:
   workflow_call:
-    inputs: 
+    inputs:
       artifact_name:
-        description: the name of deplpying artifacts file
+        description: the name of deploying artifacts file
         required: false
         default: dist
         type: string
-   # secrets:
-    #  some-secrets:
-     #    required: true
+
     outputs:
       result:
-        value: ${{jobs.deploy.outputs.outcome}}
+        description: The deployment result
+        value: ${{ jobs.deploy.outputs.outcome }}
 
 jobs:
   deploy:
-   outputs:
-     outcome: ${{steps.set-result.outputs.step-result}}
-   runs-on: ubuntu-latest
-   steps:
-     - name: get artifact file
-       uses: actions/download-artifact@v4
-       with:
-         name: ${{inputs.artifact_name}}
-     - name: list files 
-       run: ls
-     - name: output information
-       run: echo "deploy done"
-     - name: set result output
-       id: set-result
-       run: echo "step-result=success" >> $GITHUB_OUTPUT
+    runs-on: ubuntu-latest
+    outputs:
+      outcome: ${{ steps.set-result.outputs.step-result }}
+
+    steps:
+      - name: get artifact file
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+
+      - name: list files
+        run: ls
+
+      - name: output information
+        run: echo "deploy done"
+
+      - name: set result output
+        id: set-result
+        run: echo "step-result=success" >> $GITHUB_OUTPUT
