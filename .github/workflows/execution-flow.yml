@@ -69,8 +69,8 @@ jobs:
     uses: ./.github/workflows/reusable.yml
     with:
      artifact_name: dist-files
-    secrets:
-      some-secrets: ${{secrets.some-secrets}}
+    #secrets:
+     # some-secrets: ${{secrets.some-secrets}}
   print-deploy-result:
     needs: deploy 
     runs-on: ubuntu-latest
